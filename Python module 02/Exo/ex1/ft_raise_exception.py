@@ -7,7 +7,7 @@ def input_temperature(temp_str: str) -> int:
     return nb
 
 
-def test_temperature():
+def test_temperature() -> None:
     for temp in ["25", "abc", "100", "-50"]:
         try:
             nb = input_temperature(temp)
