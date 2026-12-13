@@ -1,19 +1,15 @@
-def garden_operations(operation_number):
+def garden_operations(operation_number: int) -> None:
     if operation_number == 0:
-        nb = int("abc")
-        return nb
+        int("abc")
     elif operation_number == 1:
-        nb = 1 / 0
-        return nb
+        1 / 0
     elif operation_number == 2:
         open("/blobloblo")
     elif operation_number == 3:
-        nb = "hello" + 42
-        return nb
-    return
+        "hello" + 42
 
 
-def test_error_types():
+def test_error_types() -> None:
     i = 0
     for temp in [0, 1, 2, 3, 4]:
         print(f"Testing operation {i}...")
