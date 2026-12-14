@@ -22,7 +22,7 @@ def get_player_pos() -> tuple[float, float, float]:
                 coordinates = []
                 break
             if i != 3:
-            continue
+                continue
         return (coordinates[0], coordinates[1], coordinates[2])
 
 
