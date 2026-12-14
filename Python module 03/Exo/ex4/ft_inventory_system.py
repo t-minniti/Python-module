@@ -1,13 +1,13 @@
 import sys
 
 
-def create_inventory() -> dict:
-    inventory = {}
+def create_inventory() -> dict[str, int]:
+    inventory: dict[str, int] = {}
     for arg in sys.argv[1:]:
         parts = arg.split(":")
 
-        if len(parts) != 2:
-            print(f"Error - invalid parameter '{parts[0]}'")
+        if len(parts) != 2 or parts[0] == "":
+            print(f"Error - invalid parameter '{arg}'")
             continue
         if parts[0] in inventory:
             print(f"Redundant item '{parts[0]}' - discarding")
@@ -15,7 +15,7 @@ def create_inventory() -> dict:
         try:
             quantity = int(parts[1])
         except ValueError as e:
-            print(f"Quantity error for '{parts[0]}' : {e}")
+            print(f"Quantity error for '{parts[0]}': {e}")
             continue
 
         name = parts[0]
@@ -23,26 +23,26 @@ def create_inventory() -> dict:
 
     print(f"Got inventory: {inventory}")
     print(f"Item list: {list(inventory.keys())}")
-    total_value = sum(inventory.values())
-    total_item = len(inventory)
-    print(f"Total quantity of the {total_item} items: {total_value}")
-
     total = sum(inventory.values())
-    for key in inventory:
-        percent = round(inventory[key] / total * 100, 1)
-        print(f"Item {key} represents: {percent}%")
+    print(f"Total quantity of the {len(inventory)} items: {total}")
 
-    max_value = max(inventory.values())
     for key in inventory:
-        if inventory[key] == max_value:
-            print(f"Item most abundant: {key} with quantity {max_value}")
-            break
+        percent = 0.0
+        if total > 0:
+            percent = round(inventory[key] / total * 100, 1)
+        print(f"Item {key} represents {percent}%")
 
-    min_value = min(inventory.values())
-    for key in inventory:
-        if inventory[key] == min_value:
-            print(f"Item least abundant: {key} with quantity {min_value}")
-            break
+    if len(inventory) > 0:
+        most = list(inventory.keys())[0]
+        least = most
+        for key in inventory:
+            if inventory[key] > inventory[most]:
+                most = key
+            if inventory[key] < inventory[least]:
+                least = key
+        print(f"Item most abundant: {most} with quantity {inventory[most]}")
+        print(f"Item least abundant: {least} with quantity "
+              f"{inventory[least]}")
 
     return inventory
 
