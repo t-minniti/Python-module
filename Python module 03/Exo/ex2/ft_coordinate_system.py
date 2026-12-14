@@ -1,10 +1,10 @@
 import math
 
 
-def get_player_pos() -> tuple:
+def get_player_pos() -> tuple[float, float, float]:
     while True:
         value = input("Enter new coordinates as floats in format "
-                      "'x,y,z' : ").split(",")
+                      "'x,y,z': ").split(",")
         try:
             x, y, z = value
         except ValueError:
@@ -21,12 +21,12 @@ def get_player_pos() -> tuple:
                 print(f"Error on parameter '{temp}': {e}")
                 coordinates = []
                 break
-        if len(coordinates) != 3:
+            if i != 3:
             continue
         return (coordinates[0], coordinates[1], coordinates[2])
 
 
-def message(pos1: tuple) -> None:
+def message(pos1: tuple[float, float, float]) -> None:
     print(f"Got a first tuple: ({pos1[0]}, {pos1[1]}, "
           f"{pos1[2]})")
     print(f"It includes: X={pos1[0]}, Y={pos1[1]}, "
@@ -36,7 +36,8 @@ def message(pos1: tuple) -> None:
     print(f"Distance to center: {round(distance_center, 4)}\n")
 
 
-def calc_distance(pos1: tuple, pos2: tuple) -> None:
+def calc_distance(pos1: tuple[float, float, float],
+                  pos2: tuple[float, float, float]) -> None:
     distance = math.sqrt((pos2[0]-pos1[0])**2 +
                          (pos2[1]-pos1[1])**2 + (pos2[2]-pos1[2])**2)
     print(f"Distance between the 2 sets of coordinates: {round(distance, 4)}")
