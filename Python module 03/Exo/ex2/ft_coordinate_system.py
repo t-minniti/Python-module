@@ -21,8 +21,8 @@ def get_player_pos() -> tuple[float, float, float]:
                 print(f"Error on parameter '{temp}': {e}")
                 coordinates = []
                 break
-            if i != 3:
-                continue
+        if i != 3:
+            continue
         return (coordinates[0], coordinates[1], coordinates[2])
 
 
