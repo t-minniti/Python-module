@@ -108,7 +108,7 @@ if __name__ == "__main__":
         numeric_processor.ingest("foo")  # type: ignore
     except ValueError as exc:
         print(f"Got exception: {exc}")
-    numeric_data = [1, 2, 3, 4, 5]
+    numeric_data: list[int | float] = [1, 2, 3, 4, 5]
     print(f"Processing data: {numeric_data}")
     numeric_processor.ingest(numeric_data)
     print("Extracting 3 values...")
