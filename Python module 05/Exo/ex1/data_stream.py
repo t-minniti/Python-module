@@ -122,7 +122,8 @@ class DataStream:
                     break
             else:
                 print(
-                    f"DataStream error - Can't process element in stream: {element}")
+                    f"DataStream error - Can't process element in stream: "
+                    f"{element}")
 
     def print_processors_stats(self) -> None:
         print("== DataStream statistics ==")
@@ -151,7 +152,8 @@ if __name__ == "__main__":
         "Hello world",
         [3.14, -1, 2.71],
         [
-            {"log_level": "WARNING", "log_message": "Telnet access! Use ssh instead"},
+            {"log_level": "WARNING",
+             "log_message": "Telnet access! Use ssh instead"},
             {"log_level": "INFO", "log_message": "User wil is connected"},
         ],
         42,
@@ -171,7 +173,8 @@ if __name__ == "__main__":
     stream.process_stream(batch)
     stream.print_processors_stats()
 
-    print("\nConsume some elements from the data processors: Numeric 3, Text 2, Log 1")
+    print("\nConsume some elements from the data processors: "
+          "Numeric 3, Text 2, Log 1")
     for _ in range(3):
         numeric_processor.output()
     for _ in range(2):
