@@ -1,56 +1,61 @@
 import sys
 from typing import IO
 
-def read_data():
-    print(f"Accessing file '{sys.argv[1]}'")
+
+def read_data(name: str) -> str | None:
+    print(f"Accessing file '{name}'")
     try:
-        file: IO[str] = open(sys.argv[1], "r")
+        file: IO[str] = open(name, "r")
         content: str = file.read()
         file.close()
-
-        print("---\n")
-        print(f"{content}", end="")
-        print("\n---")
-        print(f"File '{sys.argv[1]}' closed.")
     except Exception as e:
-        print(f"Error opening file '{sys.argv[1]}': {e}")
+        print(f"Error opening file '{name}': {e}")
+        return None
 
-def transform_data():
+    print("---\n")
+    print(content, end="")
+    print("\n---")
+    print(f"File '{name}' closed.")
+    return content
+
+
+def transform_data(content: str) -> str:
+    result = ""
+    for line in content.splitlines():
+        result += line + "#\n"
+
+    print("\nTransform data:")
+    print("---\n")
+    print(result, end="")
+    print("\n---")
+    return result
+
+
+def save_data(content: str) -> None:
     try:
-        print("\nTransform data:")
-        file: IO[str] = open(sys.argv[1], "r")
-        content: str = file.readlines()
+        name = input("Enter new file name (or empty): ")
+    except EOFError:
+        name = ""
+    if name == "":
+        print("Not saving data.")
+        return
+
+    print(f"Saving data to '{name}'")
+    try:
+        file: IO[str] = open(name, "w")
+        file.write(content)
         file.close()
-
-        for i in range(len(content)):
-            content[i] = content[i].rstrip("\n") + "#\n"
-
-        print("---\n")
-        print("".join(content), end="")
-        print("\n---")
-
-        file_name = input("Enter new file name (or empty): ")
-        if file_name == "":
-            print("Not saving data.")
-            sys.exit(1)
-        else:
-            print(f"Saving data to '{file_name}'")
-            print(f"Data saved in file '{file_name}'.")
-
-        if file_name:
-            new_file = open(file_name, "w")
-            for line in content:
-                new_file.write(line)
-            new_file.close()
-
+        print(f"Data saved in file '{name}'.")
     except Exception as e:
-        print(f"Error opening file '{sys.argv[1]}': {e}")
+        print(f"Error opening file '{name}': {e}")
+        print("Data not saved.")
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Usage: ft_ancient_text.py <file>")
-        sys.exit(1)
-
-    print("=== Cyber Archives Recovery & Preservation ===")
-    read_data()
-    transform_data()
+        print("Usage: ft_archive_creation.py <file>")
+    else:
+        print("=== Cyber Archives Recovery & Preservation ===")
+        data = read_data(sys.argv[1])
+        if data is not None:
+            save_data(transform_data(data))
