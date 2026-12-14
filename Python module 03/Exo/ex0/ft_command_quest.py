@@ -1,5 +1,6 @@
 import sys
 
+
 def arguments() -> None:
     size = len(sys.argv)
     print("=== Command Quest ===")
@@ -7,11 +8,12 @@ def arguments() -> None:
 
     if size <= 1:
         print("No arguments provided!")
-        return
     else:
         print(f"Arguments received: {size - 1}")
-        for i in range(1, size):
-            print(f"Argument {i}: {sys.argv[i]}")
+        i = 1
+        for arg in sys.argv[1:]:
+            print(f"Argument {i}: {arg}")
+            i += 1
     print(f"Total arguments: {size}\n")
 
 
