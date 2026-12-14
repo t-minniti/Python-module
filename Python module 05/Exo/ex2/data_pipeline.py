@@ -141,7 +141,8 @@ class DataStream:
                     break
             else:
                 print(
-                    f"DataStream error - Can't process element in stream: {element}")
+                    f"DataStream error - Can't process element in stream: "
+                    f"{element}")
 
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
         for proc in self._processors:
@@ -184,7 +185,8 @@ if __name__ == "__main__":
         "Hello world",
         [3.14, -1, 2.71],
         [
-            {"log_level": "WARNING", "log_message": "Telnet access! Use ssh instead"},
+            {"log_level": "WARNING",
+             "log_message": "Telnet access! Use ssh instead"},
             {"log_level": "INFO", "log_message": "User wil is connected"},
         ],
         42,
@@ -205,7 +207,8 @@ if __name__ == "__main__":
         ["I love AI", "LLMs are wonderful", "Stay healthy"],
         [
             {"log_level": "ERROR", "log_message": "500 server crash"},
-            {"log_level": "NOTICE", "log_message": "Certificate expires in 10 days"},
+            {"log_level": "NOTICE",
+             "log_message": "Certificate expires in 10 days"},
         ],
         [32, 42, 64, 84, 128, 168],
         "World hello",
