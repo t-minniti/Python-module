@@ -13,6 +13,7 @@ def secure_archive(
                 return (True, "Content successfully written to file")
     except Exception as e:
         return (False, str(e))
+    return (False, "Invalid action")
 
 
 if __name__ == "__main__":
