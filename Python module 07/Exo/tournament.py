@@ -1,19 +1,17 @@
 from ex0 import FlameFactory, AquaFactory
+from ex0.factory import CreatureFactory
 from ex1 import HealingCreatureFactory, TransformCreatureFactory
 from ex2 import NormalStrategy, AggressiveStrategy, DefensiveStrategy
+from ex2 import BattleStrategy, InvalidStrategyError
 
 
-class InvalidStrategyError(Exception):
-    pass
-
-
-def battle(opponents: list) -> None:
+def battle(opponents: list[tuple[CreatureFactory, BattleStrategy]]) -> None:
     for i in range(len(opponents)):
         for j in range(i + 1, len(opponents)):
-            opponent1 = opponents[i]
-            opponent2 = opponents[j]
-            creature1, strategy1 = opponent1
-            creature2, strategy2 = opponent2
+            factory1, strategy1 = opponents[i]
+            factory2, strategy2 = opponents[j]
+            creature1 = factory1.create_base()
+            creature2 = factory2.create_base()
 
             print("\n* Battle *")
             print(creature1.describe())
@@ -39,8 +37,8 @@ def main() -> None:
     print("Tournament 0 (basic)")
     print("[ (Flameling+Normal), (Healing+Defensive) ]")
     opponents = [
-        (FlameFactory().create_base(), NormalStrategy()),
-        (HealingCreatureFactory().create_base(), DefensiveStrategy()),
+        (FlameFactory(), NormalStrategy()),
+        (HealingCreatureFactory(), DefensiveStrategy()),
     ]
     print("*** Tournament ***")
     print(f"{len(opponents)} opponents involved")
@@ -52,8 +50,8 @@ def main() -> None:
     print("\nTournament 1 (error)")
     print("[ (Flameling+Aggressive), (Healing+Defensive) ]")
     opponents = [
-        (FlameFactory().create_base(), AggressiveStrategy()),
-        (HealingCreatureFactory().create_base(), DefensiveStrategy())
+        (FlameFactory(), AggressiveStrategy()),
+        (HealingCreatureFactory(), DefensiveStrategy())
     ]
     print("*** Tournament ***")
     print(f"{len(opponents)} opponents involved")
@@ -65,9 +63,9 @@ def main() -> None:
     print("\nTournament 2 (multiple)")
     print("[ (Aquabub+Normal), (Healing+Defensive), (Transform+Aggressive) ]")
     opponents = [
-        (AquaFactory().create_base(), NormalStrategy()),
-        (HealingCreatureFactory().create_base(), DefensiveStrategy()),
-        (TransformCreatureFactory().create_base(), AggressiveStrategy())
+        (AquaFactory(), NormalStrategy()),
+        (HealingCreatureFactory(), DefensiveStrategy()),
+        (TransformCreatureFactory(), AggressiveStrategy())
     ]
     print("*** Tournament ***")
     print(f"{len(opponents)} opponents involved")
