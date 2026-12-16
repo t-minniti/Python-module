@@ -1,3 +1,4 @@
+from ex1 import HealingCreatureFactory, TransformCreatureFactory
 from ex0.creature import Creature
 from ex0.factory import CreatureFactory
 from ex1.capabilities import HealCapability, TransformCapability
