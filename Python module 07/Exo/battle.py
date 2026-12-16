@@ -1,7 +1,7 @@
-from ex0 import FlameFactory, AquaFactory
+from ex0.factory import CreatureFactory
 
 
-def test_factory(factory) -> tuple:
+def test_factory(factory: CreatureFactory) -> None:
     print("Testing factory")
     base = factory.create_base()
     evolved = factory.create_evolved()
@@ -9,11 +9,12 @@ def test_factory(factory) -> tuple:
     print(base.attack())
     print(evolved.describe())
     print(evolved.attack(), "\n")
-    return base, evolved
 
 
-def test_battle(base1, base2) -> None:
+def test_battle(factory1: CreatureFactory, factory2: CreatureFactory) -> None:
     print("Testing battle")
+    base1 = factory1.create_base()
+    base2 = factory2.create_base()
     print(base1.describe(), "\n vs.")
     print(base2.describe(), "\n fight!")
     print(base1.attack())
@@ -21,9 +22,11 @@ def test_battle(base1, base2) -> None:
 
 
 def main() -> None:
-    base_flame, _ = test_factory(FlameFactory())
-    base_aqua, _ = test_factory(AquaFactory())
-    test_battle(base_flame, base_aqua)
+    flame_factory = FlameFactory()
+    aqua_factory = AquaFactory()
+    test_factory(flame_factory)
+    test_factory(aqua_factory)
+    test_battle(flame_factory, aqua_factory)
 
 
 if __name__ == "__main__":
