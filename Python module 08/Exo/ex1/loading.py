@@ -15,7 +15,7 @@ def check_libs() -> bool:
     }
     for lib, description in libs.items():
         try:
-            module = __import__(lib)
+            module = importlib.import_module(lib)
             print(f"[OK] {lib} ({module.__version__}) {description}")
         except ImportError:
             print(f"[MISSING] {lib} is not installed")
@@ -36,6 +36,17 @@ def generate_visualization(data: "pd.DataFrame") -> None:
     print("Analysis complete!")
     print("Results saved to: matrix_analysis.png")
 
+def compare_managers() -> None:
+    print("\nPip vs Poetry:")
+    print("pip: uses requirements.txt, installs in the current "
+          "environment")
+    print("Poetry: uses pyproject.toml and poetry.lock, "
+          "manages its own environment")
+    print(f"Python environment: {sys.prefix}")
+    print("Installed versions:")
+    for lib in ("pandas", "numpy", "matplotlib"):
+        version = importlib.import_module(lib).__version__
+        print(f"  {lib}: {version}")
 
 def main() -> None:
     print("\nLOADING STATUS: Loading programs...\n")
@@ -57,6 +68,7 @@ poetry run python loading.py
     print(f"Processing {len(data)} data points...")
     print("Generating visualization...\n")
     generate_visualization(data)
+    compare_managers()
 
 
 if __name__ == "__main__":
