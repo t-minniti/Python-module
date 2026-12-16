@@ -3,6 +3,10 @@ from ex0.creature import Creature
 from ex1.capabilities import HealCapability, TransformCapability
 
 
+class InvalidStrategyError(Exception):
+    pass
+
+
 class BattleStrategy(ABC):
 
     @abstractmethod
@@ -30,10 +34,13 @@ class AggressiveStrategy(BattleStrategy):
         return "aggressive"
 
     def act(self, creature: Creature) -> str:
+        if not isinstance(creature, TransformCapability):
+            raise InvalidStrategyError(
+                f"Invalid Creature '{creature.name}' for this {self} strategy")
         return "\n".join([
-            creature.transform(),  # type: ignore[attr-defined]
+            creature.transform(),
             creature.attack(),
-            creature.revert(),  # type: ignore[attr-defined]
+            creature.revert(),
         ])
 
     def is_valid(self, creature: Creature) -> bool:
@@ -45,9 +52,12 @@ class DefensiveStrategy(BattleStrategy):
         return "defensive"
 
     def act(self, creature: Creature) -> str:
+        if not isinstance(creature, HealCapability):
+            raise InvalidStrategyError(
+                f"Invalid Creature '{creature.name}' for this {self} strategy")
         return "\n".join([
             creature.attack(),
-            creature.heal(),  # type: ignore[attr-defined]
+            creature.heal(),
         ])
 
     def is_valid(self, creature: Creature) -> bool:
