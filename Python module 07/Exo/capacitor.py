@@ -1,13 +1,16 @@
-from ex1 import HealingCreatureFactory, TransformCreatureFactory
+from ex0.creature import Creature
+from ex0.factory import CreatureFactory
+from ex1.capabilities import HealCapability, TransformCapability
 
 
-def test_heal(creature) -> None:
+def test_heal(creature: Creature) -> None:
     print(creature.describe())
     print(creature.attack())
-    print(creature.heal())
+    if isinstance(creature, HealCapability):
+        print(creature.heal())
 
 
-def test_healing_factory(factory) -> None:
+def test_healing_factory(factory: CreatureFactory) -> None:
     print("Testing Creature with healing capability")
     base = factory.create_base()
     print(" base:")
@@ -17,15 +20,16 @@ def test_healing_factory(factory) -> None:
     test_heal(evolved)
 
 
-def test_transform(creature) -> None:
+def test_transform(creature: Creature) -> None:
     print(creature.describe())
     print(creature.attack())
-    print(creature.transform())
-    print(creature.attack())
-    print(creature.revert())
+    if isinstance(creature, TransformCapability):
+        print(creature.transform())
+        print(creature.attack())
+        print(creature.revert())
 
 
-def test_transform_factory(factory) -> None:
+def test_transform_factory(factory: CreatureFactory) -> None:
     print("Testing Creature with transform capability")
     base = factory.create_base()
     print(" base:")
