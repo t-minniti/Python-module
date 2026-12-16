@@ -1,4 +1,5 @@
 import sys
+import importlib
 try:
     import pandas as pd
 except ImportError:
@@ -36,6 +37,7 @@ def generate_visualization(data: "pd.DataFrame") -> None:
     print("Analysis complete!")
     print("Results saved to: matrix_analysis.png")
 
+
 def compare_managers() -> None:
     print("\nPip vs Poetry:")
     print("pip: uses requirements.txt, installs in the current "
@@ -47,6 +49,7 @@ def compare_managers() -> None:
     for lib in ("pandas", "numpy", "matplotlib"):
         version = importlib.import_module(lib).__version__
         print(f"  {lib}: {version}")
+
 
 def main() -> None:
     print("\nLOADING STATUS: Loading programs...\n")
